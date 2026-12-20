@@ -1,0 +1,16 @@
+.gradle/
+build/
+.idea/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+*.iml
+*.log
+.env*
+.local/
+node_modules/
+__pycache__/
+papers/web/vendor/
+shaft/source/assets/models/

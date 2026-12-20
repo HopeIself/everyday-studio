@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#234b3d">
+  <title>知行练习室 · 个人通用能力训练</title>
+  <link rel="icon" href="app-icon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="core.js" defer></script><script src="catalog.js" defer></script><script src="art.js" defer></script><script src="ui.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">跳至主要内容</a>
+  <div class="frame">
+    <aside id="side"></aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <nav id="mobile" aria-label="手机导航"></nav>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <dialog id="dialog"><div class="dialog-head"><strong id="dialog-title"></strong><button data-action="close" aria-label="关闭" class="icon-btn">×</button></div><div id="dialog-body"></div></dialog>
+  <input type="file" id="course-file" accept=".json,application/json" hidden>
+  <input type="file" id="backup-file" accept=".json,application/json" hidden>
+  <noscript>请启用 JavaScript 以打开练习室。</noscript>
+</body>
+</html>

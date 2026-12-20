@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' version '8.7.3' apply false }
+
+subprojects {
+    apply plugin: 'com.android.application'
+    def online = project.name in ['events', 'papers']
+    android {
+        namespace 'org.everydaystudio.shell'
+        compileSdk 35
+        buildToolsVersion '35.0.0'
+        defaultConfig {
+            applicationId "org.everydaystudio.${project.name}"
+            minSdk 28
+            targetSdk 35
+            versionCode 1
+            versionName '1.0.0'
+        }
+        sourceSets.main {
+            manifest.srcFile rootProject.file("android/${online ? 'online' : 'offline'}/AndroidManifest.xml")
+            java.srcDirs = [rootProject.file('android/java')]
+            res.srcDirs = [rootProject.file('android/res'), 'icons']
+            assets.srcDirs = ['web']
+        }
+        compileOptions {
+            sourceCompatibility JavaVersion.VERSION_17
+            targetCompatibility JavaVersion.VERSION_17
+        }
+    }
+}
+project(':papers').tasks.named('preBuild') {
+    doFirst {
+        if (!project.file('web/vendor/pdf.min.mjs').isFile()) {
+            throw new GradleException("Run python papers/setup.py first")
+        }
+    }
+}

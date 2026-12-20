@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103f39">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: https:; font-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'">
+<title>科研论文雷达</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="workspace">
+<aside class="sidebar">
+  <a class="brand" href="./index.html" aria-label="论文雷达首页"><img src="mark.svg" width="42" height="42" alt=""><span>论文雷达<small>PAPER RADAR</small></span></a>
+  <nav aria-label="工作台">
+    <button data-nav="discover" class="selected"><i data-icon="radar"></i><span>文献发现</span></button>
+    <button data-nav="saved"><i data-icon="bookmark"></i><span>我的收藏</span><small id="saved-count"></small></button>
+    <button data-nav="topics"><i data-icon="radio"></i><span>关注主题</span></button>
+  </nav>
+  <button class="model-settings" data-action="settings" aria-label="模型设置" title="模型设置"><i data-icon="sliders"></i><span>模型设置<small id="provider-name"></small></span><i data-icon="chevron"></i></button>
+</aside>
+<main>
+  <header class="topbar"><div><span class="trail">研究工作台</span><span class="slash">/</span><b id="breadcrumb">文献发现</b></div><div class="topdate"><i data-icon="calendar"></i><time id="today"></time></div></header>
+  <div class="content">
+  <section class="hero" id="hero">
+    <div class="hero-main"><div class="hero-sources"><span class="signal"></span>arXiv <span>/</span> Europe PMC <span>/</span> Crossref</div>
+    <h1>发现科研论文</h1>
+    <form id="search-form" role="search"><i data-icon="search"></i><input id="query" aria-label="检索论文" maxlength="240" required autocomplete="off" placeholder="关键词、论文标题、DOI 或 arXiv ID"><button type="submit">检索</button></form>
+    <div class="suggestions"><span>试试</span><button data-query="Transformer">Transformer</button><button data-query="renewable energy">可再生能源</button><button data-query="climate change">气候变化</button></div>
+    </div>
+    <div class="radar-panel"><div id="radar-chart" aria-label="论文发表年份雷达"></div><div class="radar-caption"><span class="live-dot"></span>年份雷达 <span>越近中心，发表越晚</span></div></div>
+  </section>
+  <section class="view-title" id="view-title" hidden></section>
+  <div id="topic-list" hidden></div>
+  <div class="columns" id="columns">
+    <section class="results"><div class="result-head"><div><h2 id="result-title">论文选读</h2><span class="total" id="result-count"></span></div><button id="follow-btn" class="quiet" hidden></button></div>
+    <div class="filters"><select id="source-filter" aria-label="筛选论文来源"><option value="">全部来源</option><option>arXiv</option><option>Europe PMC</option><option>Crossref</option></select>
+    <button id="pdf-filter" aria-pressed="false"><i data-icon="file"></i>有 PDF 线索</button><button id="year-filter" hidden></button>
+    <select id="sort" aria-label="排序"><option value="rank">默认排序</option><option value="new">最新发表</option><option value="old">最早发表</option></select></div>
+    <div class="search-status" id="search-status" aria-live="polite"></div><div id="papers" class="papers"></div>
+    </section>
+    <aside class="insights"><section class="panel"><h2><i data-icon="chart"></i>发表年份</h2><div id="years"></div></section><section class="panel"><h2><i data-icon="layers"></i>来源分布</h2><div id="sources"></div></section></aside>
+  </div>
+  </div>
+</main>
+</div>
+<dialog id="paper-dialog"><div class="dialog-top"><strong><i data-icon="book"></i>论文阅读</strong><button class="icon-btn" data-action="close-paper" aria-label="关闭论文阅读"><i data-icon="close"></i></button></div><div id="detail"></div></dialog>
+<dialog id="settings-dialog"><div class="dialog-top"><strong><i data-icon="sliders"></i>模型设置</strong><button class="icon-btn" data-action="close-settings" aria-label="关闭设置"><i data-icon="close"></i></button></div>
+<form id="settings-form" class="settings-body">
+  <h2>连接模型服务</h2><p>选择支持 OpenAI Chat Completions 的服务。生成简介时，论文标题和带页码的正文节选会发送到下方地址。</p>
+  <label for="api-base">服务地址（Base URL）</label><input type="url" id="api-base" required autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="base-note" placeholder="https://api.example.com/v1">
+  <div id="base-note" class="field-note">填写服务商提供的 HTTPS 接口前缀，例如 https://api.example.com/v1。</div>
+  <label for="api-key">API 密钥</label><input type="password" id="api-key" required autocomplete="off" spellcheck="false" placeholder="输入此服务的 API 密钥">
+  <label class="check"><input type="checkbox" id="keyless-model">此服务无需密钥</label>
+  <div id="key-note" class="field-note">密钥仅保留在当前标签页会话中。</div>
+  <label for="model-id">对话模型 ID</label><div class="model-row"><input list="model-options" id="model-id" required maxlength="160" autocomplete="off" placeholder="填写模型 ID 或从列表选择"><button type="button" class="quiet" data-action="models">读取模型</button></div>
+  <datalist id="model-options"></datalist><div id="model-list"></div>
+  <p id="settings-msg" class="feedback" aria-live="polite"></p><div class="settings-actions"><button class="quiet" type="button" data-action="forget">清除密钥</button><button class="primary" id="save-settings" type="submit">保存设置</button></div>
+</form></dialog>
+<input type="file" id="import-pdf" accept="application/pdf,.pdf" hidden>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

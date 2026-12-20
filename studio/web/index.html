@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f8f7f3" />
+    <link rel="icon" type="image/svg+xml" href="studio.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <title>片刻 · 月更创作室</title>
+    <script defer src="glyphs.js"></script>
+    <script defer src="model.js"></script>
+    <script defer src="views.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到内容</a>
+    <div id="shell"></div>
+    <dialog id="editor"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <input
+      type="file"
+      id="restoreFile"
+      accept=".json,application/json"
+      hidden
+    />
+    <input type="file" id="photoFile" accept="image/*" hidden />
+  </body>
+</html>

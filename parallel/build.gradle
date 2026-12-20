@@ -1,0 +1,5 @@
+android {
+    defaultConfig {
+        manifestPlaceholders = [label: 'Codex 并行开发教程']
+    }
+}

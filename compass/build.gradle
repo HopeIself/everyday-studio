@@ -1,0 +1,5 @@
+android {
+    defaultConfig {
+        manifestPlaceholders = [label: '机器人实践罗盘']
+    }
+}

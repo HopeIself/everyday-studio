@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>四季学园 · 森林探险营</title>
+  <link rel="stylesheet" href="garden.css">
+  <link rel="stylesheet" href="play.css">
+  <link rel="stylesheet" href="treasure.css">
+  <script defer src="content.js"></script>
+  <script defer src="notes.js"></script>
+  <script defer src="progress.js"></script>
+  <script defer src="garden.js"></script>
+  <script defer src="progress-recovery.js"></script>
+  <script defer src="play.js"></script>
+  <script defer src="treasure.js"></script>
+</head>
+<body>
+  <div id="shell">
+    <header class="topbar">
+      <div class="topinner">
+        <button class="brand" data-page="home" aria-label="四季学园首页">
+          <svg class="brandmark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="2" y="4" width="44" height="42" rx="14" fill="#285A41"/><rect x="2" y="1" width="44" height="42" rx="14" fill="#386F4E"/><circle cx="24" cy="22" r="14" stroke="#D5E8BB" stroke-width="1.9" stroke-dasharray="2.5 3.5"/><path d="M30.5 11.3 26 25l-10 7.2 4.8-13.5z" fill="#FFF3C6"/><path d="m30.5 11.3-4.6 13.6-5.2-6.1z" fill="#F8B85D"/><circle cx="23.5" cy="22" r="2" fill="#315F45"/></svg>
+          <span>四季学园</span>
+        </button>
+        <nav class="topnav" aria-label="主导航"></nav>
+        <div class="account">
+          <button class="stars" data-page="growth" aria-label="查看我的星星"><span data-icon="star"></span><b id="star-total">0</b></button>
+          <button class="avatar" data-page="growth" aria-label="查看成长足迹"><img src="art/fox.svg" alt=""></button>
+        </div>
+      </div>
+    </header>
+    <main id="view"></main>
+    <nav class="bottomnav" aria-label="移动端导航"></nav>
+  </div>
+  <section id="play" hidden aria-label="挑战"></section>
+  <div id="save-alert" role="alert" hidden><span id="save-alert-text"></span> <button type="button" data-manage-progress>管理档案</button></div>
+  <dialog id="progress-dialog" aria-labelledby="progress-title">
+    <h2 id="progress-title">学习档案</h2>
+    <p id="progress-note" role="status"></p>
+    <div class="progress-actions"><button id="export-progress" data-progress="export">导出当前原档</button><button data-progress="retry">重新读取档案</button></div>
+    <div id="previous-tools" hidden><label>历史原档 <select id="retained-progress"></select></label> <button data-progress="old">导出此原档</button></div>
+    <label for="restore-file">从备份恢复</label><input id="restore-file" type="file" accept=".json,application/json,text/plain"><label for="restore-text">或粘贴原始内容</label>
+    <textarea id="restore-text" rows="3" placeholder="用文本查看器打开备份文件，将完整内容粘贴到这里"></textarea>
+    <div class="progress-actions"><button data-progress="restore">检查备份</button><button data-progress="new">新建空白档案</button></div>
+    <div class="progress-actions"><button id="confirm-progress" data-progress="confirm" hidden>确认更换档案</button><button data-progress="close">关闭</button></div>
+  </dialog>
+</body>
+</html>
